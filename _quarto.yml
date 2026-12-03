@@ -6,17 +6,11 @@ project:
     - downloads/*.zip
   render:
     - index.qmd
-    # Conversor Buck (ex-ControleBuck + ensaios/firmware do ProjetosCCS)
-    - Buck/Plano/PlanoIC01.qmd
-    - Buck/Modelagem/ModelagemBuck.ipynb
-    - Buck/Modelagem/Apresentacao.qmd
-    - Buck/Apresentacao/Apresentacao.qmd
-    - Buck/FonteControlada/Apresentacao.qmd
-    - Buck/Ensaios/*/index.qmd
     # Inversor trifásico (ex-ControleInversor3f, ex-ControleVSI + ensaios/firmware do ProjetosCCS)
     - InversorTrifasico/PlanoIC03/PlanoIC03.qmd
     - InversorTrifasico/SimulacoesMatlab/VSI*/index.qmd
     - InversorTrifasico/0*/apresentacoes/*/index.qmd
+    - InversorTrifasico/08NovosMetodos/MapaNovosMetodos.qmd
     # DFIG (ex-ControleDFIG)
     - DFIG/Presents/0*.qmd
 
@@ -39,28 +33,6 @@ website:
       - text: "Conversores de Potência"
         href: index.qmd
     right:
-      - text: "Conversor Buck"
-        menu:
-          - text: "Visão geral"
-            href: index.qmd#buck
-          - text: "Plano de trabalho (IC)"
-            href: Buck/Plano/PlanoIC01.qmd
-          - text: "---"
-          - text: "Modelagem simbólica (notebook)"
-            href: Buck/Modelagem/ModelagemBuck.ipynb
-          - text: "Modelagem simbólica (slides)"
-            href: Buck/Modelagem/Apresentacao.qmd
-          - text: "Modelagem e pequenos sinais"
-            href: Buck/Apresentacao/Apresentacao.qmd
-          - text: "Projeto da fonte CC controlada"
-            href: Buck/FonteControlada/Apresentacao.qmd
-          - text: "---"
-          - text: "Identificação do conversor (ensaio)"
-            href: Buck/Ensaios/IdentificacaoBuckPRBS/index.qmd
-          - text: "Buck num braço do inversor GaN (ARX)"
-            href: Buck/Ensaios/BuckBracoInversor/index.qmd
-          - text: "Firmware"
-            href: index.qmd#firmware-buck
       - text: "Inversor Trifásico"
         menu:
           - text: "Visão geral"
@@ -93,6 +65,18 @@ website:
             href: InversorTrifasico/06ControleKoopman/apresentacoes/ControleKoopman/index.qmd
           - text: "Controle preditivo direto dos dados (DeePC/SPC)"
             href: https://raphateixeira.github.io/DeePC/InversorTrifasico/apresentacao/
+          - text: "---"
+          - text: "Novos métodos"
+          - text: "Mapa e trilha de estudo"
+            href: InversorTrifasico/08NovosMetodos/MapaNovosMetodos.qmd
+          - text: "Plano de ensaios"
+            href: InversorTrifasico/08NovosMetodos/apresentacoes/PlanoNovosMetodos/index.qmd
+          - text: "Infraestrutura do laboratório"
+            href: InversorTrifasico/08NovosMetodos/apresentacoes/InfraestruturaLaboratorio/index.qmd
+          - text: "Literatura recente e lacunas"
+            href: InversorTrifasico/08NovosMetodos/apresentacoes/LiteraturaRecente/index.qmd
+          - text: "Apostas para artigo"
+            href: InversorTrifasico/08NovosMetodos/apresentacoes/ApostasArtigos/index.qmd
           - text: "Firmware"
             href: index.qmd#firmware-inversor
           - text: "---"

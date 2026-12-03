@@ -3,22 +3,22 @@ pagetitle: "Conversores de Potência"
 ---
 
 <!-- Página única do repositório: cada sistema tem uma seção com links diretos para o conteúdo.
-     Âncoras fixas (#buck, #inversor, #carga-rl, #conectado-rede, #firmware-buck,
-     #firmware-inversor, #dfig) usadas na navbar do _quarto.yml. -->
+     Âncoras fixas (#inversor, #carga-rl, #conectado-rede,
+     #firmware-inversor, #novos-metodos, #dfig) usadas na navbar do _quarto.yml. -->
 
 ::: {.rtx-hero}
 [Pesquisa · Eletrônica de potência]{.rtx-eyebrow}
 
 # Conversores de Potência {.unnumbered .unlisted}
 
-Modelagem, identificação e controle de conversores de potência — do conversor Buck ao inversor
-trifásico conectado à rede e ao gerador DFIG —, da simulação ao firmware na plataforma
+Modelagem, identificação e controle de conversores de potência — do inversor
+trifásico conectado à rede ao gerador DFIG —, da simulação ao firmware na plataforma
 LAUNCHXL-F28379D.
 
 [Prof. Dr. Raphael Teixeira · UFPA, Campus de Tucuruí]{.rtx-meta}
 
 ::: {.rtx-acoes}
-[Conversor Buck](#buck){.rtx-btn .rtx-btn-primario} [Inversor trifásico](#inversor){.rtx-btn} [DFIG](#dfig){.rtx-btn} [GitHub](https://github.com/raphateixeira/ConversoresPotencia){.rtx-btn}
+[Inversor trifásico](#inversor){.rtx-btn .rtx-btn-primario} [DFIG](#dfig){.rtx-btn} [GitHub](https://github.com/raphateixeira/ConversoresPotencia){.rtx-btn}
 :::
 :::
 
@@ -26,43 +26,6 @@ Vinculado ao projeto de pesquisa *Identificação, Estimação e Controle Basead
 Inteligência Computacional Aplicados a Conversores de Potência e Acionamentos Elétricos*. Cada
 sistema percorre a mesma sequência: modelo → simulação → firmware → ensaio na bancada →
 identificação → controle (clássico, preditivo e baseado em dados).
-
-## Conversor Buck {#buck}
-
-Fonte CC controlada baseada em conversor Buck (30 V → 10 V, chave única e diodo): a LaunchPad
-comanda a razão cíclica pelo PWM e mede a tensão de saída no ADC. Iniciação científica de
-**Kauã dos Santos Oliveira** — [plano de trabalho](Buck/Plano/PlanoIC01.qmd)
-([PDF assinado](Buck/Plano/PlanoIC01.pdf)).
-
-### Modelagem e projeto
-
-* [Modelagem simbólica do conversor Buck](Buck/Modelagem/ModelagemBuck.ipynb) — dedução das equações de espaço de estados via `sympy` (notebook).
-* [Apresentação — Modelagem simbólica](Buck/Modelagem/Apresentacao.qmd) — a mesma dedução em slides, com o código Python executado ao vivo (modos de chaveamento, SSA, pequenos sinais e verificação simbólica).
-* [Apresentação — Modelagem e pequenos sinais](Buck/Apresentacao/Apresentacao.qmd) — versão narrativa: motivação, modelo médio, pequenos sinais e revisão da literatura.
-* [Apresentação — Projeto da fonte CC controlada](Buck/FonteControlada/Apresentacao.qmd) — dimensionamento da ponte retificadora + Buck e conferência projeto × simulação (script [`FonteControlada.m`](https://github.com/raphateixeira/ConversoresPotencia/blob/main/Buck/FonteControlada/FonteControlada.m)).
-
-### Ensaios na bancada
-
-* [Identificação do conversor Buck](Buck/Ensaios/IdentificacaoBuckPRBS/index.qmd) — escolha de $T_s$ e da duração do bit da PRBS, identificação ARX(2,2,2) e validação, simuladas em MATLAB.
-* [Buck num braço do inversor GaN](Buck/Ensaios/BuckBracoInversor/index.qmd) — o braço A do BOOSTXL-3PHGANINV como buck (chave de baixo aberta): projeto de L, C e R (2,2 mH, 47 µF, 15 Ω a 20 V), medidas com os sensores da placa, ensaio com PRBS simulado e ARX (mínimos quadrados × Steiglitz–McBride).
-* Projeto do controlador PI (`Buck/Ensaios/ControleBuck/analise/projeto_pi.m`) — em preparação.
-
-::: {.callout-note appearance="simple"}
-Etapas 3–8 do plano (simulação Simulink, bancada, identificação, controladores PI/PI tipo 2/MPC,
-testes embarcados e redação final) entram aqui conforme o andamento da IC.
-:::
-
-### Firmware {#firmware-buck}
-
-Projetos do Code Composer Studio em `Buck/Firmware/` (descompactar o `.zip`, abrir a pasta com
-*File → Open Folder* e fazer *Clean* + *Rebuild*). A placa e o primeiro projeto no CCS estão na
-[nota da LaunchPad](https://raphateixeira.github.io/ProjetosCCS/Notas/Nota01LaunchPadF28379D.html).
-
-| Projeto | Ensaio | Código |
-|---|---|---|
-| `BK01Degrau` | malha aberta: rampa até 10 V e onda quadrada 10 ↔ 12 V, PWM de 20 kHz, $T_s$ = 50 µs | [.zip](downloads/BK01Degrau.zip) · [GitHub](https://github.com/raphateixeira/ConversoresPotencia/tree/main/Buck/Firmware/BK01Degrau) |
-| `PWM_prbs` | malha aberta: PRBS de 9 bits na razão cíclica, $T_b$ = 200 µs, $T_s$ = 50 µs | [.zip](downloads/PWM_prbs.zip) · [GitHub](https://github.com/raphateixeira/ConversoresPotencia/tree/main/Buck/Firmware/PWM_prbs) |
-| `BK02IdentificacaoGaN` | buck no braço A do BOOSTXL-3PHGANINV: PRBS na razão cíclica, média síncrona, chave de baixo aberta ou síncrona (não testado na placa) | [.zip](downloads/BK02IdentificacaoGaN.zip) · [GitHub](https://github.com/raphateixeira/ConversoresPotencia/tree/main/Buck/Firmware/BK02IdentificacaoGaN) |
 
 ## Inversor trifásico {#inversor}
 
@@ -93,6 +56,17 @@ Carga RL trifásica em estrela (R = 25 Ω e L = 10 mH por fase), barramento de 2
 * [FCS-MPC adaptativo com RLS](InversorTrifasico/05FCSAdaptativoRLS/apresentacoes/ControleFCSRLS/index.qmd) — o modelo da carga atualizado em tempo real (RLS) e usado pelo FCS: modelo para o RLS com o atraso, simulação e **ensaio** (RLS corrige o modelo errado em ≈ 10 ms; erro em regime de −11 para +6 mA; interrupção de 16 µs de 50 µs); firmware `VSI05MPCAdaptativoRLS`.
 * [Controle baseado em dados: Koopman e EDMD](InversorTrifasico/06ControleKoopman/apresentacoes/ControleKoopman/index.qmd) — o modelo da carga aprendido dos ensaios reais por EDMD (aproximação do operador de Koopman): escolha do dicionário, autovalores, ensaio de identificação em malha aberta, Koopman-FCS simulado e o caso não linear; projeto em MATLAB e firmware `VSI06ControleKoopman`.
 * [Controle preditivo direto dos dados: DeePC e SPC](https://raphateixeira.github.io/DeePC/InversorTrifasico/apresentacao/) — no repositório próprio [DeePC](https://raphateixeira.github.io/DeePC/) desde 2026-11-13: DeePC/SPC com os dados reais da PRBS desta bancada (simulação; firmware e ensaios a fazer).
+### Novos métodos {#novos-metodos}
+
+Próxima sessão de ensaios: métodos de controle e computacionais mais sofisticados, literatura
+recente, garantias, lacunas e apostas para artigo. **Comece pelo
+[mapa e trilha de estudo](InversorTrifasico/08NovosMetodos/MapaNovosMetodos.qmd)**, que liga as
+apresentações, os fundamentos (Notas, DeePC, Bancada) e os dados de cada etapa.
+
+* [Plano de ensaios](InversorTrifasico/08NovosMetodos/apresentacoes/PlanoNovosMetodos/index.qmd) — métodos E1–E7 (MPC sem erro de regime, FCS de horizonte longo, QP embarcado, ILC, SINDy e o tempo morto, rede imitando o MPC, otimização bayesiana), ordem e protocolo de comparação.
+* [Infraestrutura do laboratório](InversorTrifasico/08NovosMetodos/apresentacoes/InfraestruturaLaboratorio/index.qmd) — comunicação serial e ensaios automatizados em Python, dois núcleos e CLA, o laboratório que se conduz sozinho.
+* [Literatura recente, garantias e lacunas](InversorTrifasico/08NovosMetodos/apresentacoes/LiteraturaRecente/index.qmd) — dez estratégias de 2025–2026 (IEEE, Elsevier, Springer) com links, o que está quente, onde as garantias falham e o que ninguém fez.
+* [Apostas para artigo](InversorTrifasico/08NovosMetodos/apresentacoes/ApostasArtigos/index.qmd) — as cinco apostas (A1–A5), revistas e estratégia de publicação.
 
 ### Firmware {#firmware-inversor}
 
@@ -158,13 +132,6 @@ modelo de predição identificado por ARX e uma estratégia adaptativa por RST.
 ## Referências
 
 ::: {.callout-note collapse="true" appearance="simple"}
-## Conversor Buck
-
-* Dilger (2018) — *Desenvolvimento de uma Fonte Chaveada para Uso em Laboratório de Graduação* (TCC, UTFPR).
-* Erickson, R. W.; Maksimović, D. *Fundamentals of Power Electronics*. 2ª ed. Springer, 2001.
-:::
-
-::: {.callout-note collapse="true" appearance="simple"}
 ## Inversor trifásico
 
 * Holmes, D. G.; Lipo, T. A. *Pulse Width Modulation for Power Converters: Principles and Practice*. Wiley-IEEE Press, 2003.
@@ -180,6 +147,6 @@ modelo de predição identificado por ARX e uma estratégia adaptativa por RST.
 ## Relacionados
 
 * [ProjetosCCS](https://raphateixeira.github.io/ProjetosCCS/) — a placa LAUNCHXL-F28379D (primeiro projeto no CCS, ADC/DAC) e os ensaios com o filtro Sallen-Key.
-* [ControleCC2CC](https://raphateixeira.github.io/ControleCC2CC/) — IC sobre conversores Buck, Boost e Buck-Boost.
+* [ConversoresCCCC](https://raphateixeira.github.io/ConversoresCCCC/) — conversores CC-CC: Buck (saiu daqui em 2026-11-25), controle RST do Buck e a IC de Buck, Boost e Buck-Boost.
 * [DataDrivenControl](https://raphateixeira.github.io/Notas/#controle-dados) — DeePC, Koopman, SINDy e aprendizagem por reforço.
 * [Conversores de Energia](https://raphateixeira.github.io/Notas/fundamentos/conversores-energia/) — fundamentos (Notas).

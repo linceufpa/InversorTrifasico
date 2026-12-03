@@ -4,14 +4,15 @@
 2026-10-25, `ControleBuck`, `ControleInversor3f`, `ControleVSI`, `MicroGrids` (cada um inteiro numa
 subpasta, com histórico) e a parte Buck/inversor do `ProjetosCCS`. Os repositórios antigos foram
 arquivados com redirecionamento. `ControleCC2CC` ficou de fora (IC com colaborador externo).
+**2026-11-25: `Buck/` saiu, com histórico, para `ConversoresCCCC`** (junto com `ControleCC2CC` e `ControleBuckRST`); não recriar conteúdo de Buck aqui.
 
 - Um único projeto Quarto na raiz: **não criar `_quarto.yml` em subpastas** (viraria outro projeto).
   Páginas novas entram em `project.render` e no menu do sistema em `website.navbar.right`.
 - **Uma só página índice** (`index.qmd` da raiz), com uma seção por sistema e links diretos para o
   conteúdo; não criar índices por subpasta. Âncoras fixas usadas na navbar: `#buck`, `#firmware-buck`,
-  `#inversor`, `#carga-rl`, `#firmware-inversor`, `#conectado-rede`.
+  `#inversor`, `#carga-rl`, `#novos-metodos`, `#firmware-inversor`, `#conectado-rede`.
 - Caminhos para a raiz: tema `TemaRTx.scss` e `imgs/ufpa-colorido.png` com `../` conforme a profundidade.
-- Bibliografia do Buck em `Buck/_metadata.yml`; as notas das SimulacoesMatlab declaram a sua.
+- As notas das SimulacoesMatlab declaram a sua bibliografia.
 - **Microrredes saiu daqui em 2026-11-20**: as notas (ex-MicroGrids) foram, com histórico, para o repositório
   privado `Microrrede` (`Fundamentos/`). Não recriar conteúdo de microrrede neste repositório.
 - Inversor (reorganizado em 2026-11-08): `InversorTrifasico/` tem uma pasta por etapa de ensaio,
@@ -22,7 +23,7 @@ arquivados com redirecionamento. `ControleCC2CC` ficou de fora (IC com colaborad
   ali**: as apresentações das etapas citam a Bancada em vez de repetir (a Nota 01 das simulações foi apagada). `PlanoIC03/` (IC da Alessandra) e `SimulacoesMatlab/` (ex-ConectadoRede: simulações
   MATLAB/Simulink VSI01–09, conteúdo intocado). Scripts de análise acham os dados e os scripts de outras etapas
   por `AQUI.parents[2] / "dados"` e `AQUI.parents[3] / "<etapa>/apresentacoes/<Nome>" / "analise"`.
-- Firmware: `Buck/Firmware/` e `InversorTrifasico/` são workspaces do CCS (`.theia/`); a numeração
+- Firmware: `InversorTrifasico/` é workspace do CCS (`.theia/`); a numeração
   `VSINN` do firmware é a mesma das simulações em `InversorTrifasico/SimulacoesMatlab/` até VSI04; o firmware VSI05
   (FCS + RLS) corresponde à simulação VSI08.
   Firmware (2026-11-08): VSI01 malha aberta → VSI02 identificação ARX → VSI03 controle PI → VSI04 FCS-MPC →
@@ -146,31 +147,16 @@ cuidados com `-O2`) estão no CLAUDE.md do `ProjetosCCS`.
   `InversorTrifasico/07ControleDeePC/firmware/VSI07ControleDeePC/` (base VSI03, linha na tabela de firmware do índice);
   dados dos ensaios, análise, resultados e apresentação vão para o repositório `DeePC` (`InversorTrifasico/`).
 
-- `Buck/Firmware/` — projetos do CCS do conversor buck da IC (`Buck/`: Vin = 30 V,
-  L = 525 µH, C = 41,7 µF, R = 1 Ω, MOSFET + diodo → uma chave só). Outro *workspace* do CCS
-  (pasta própria com `.theia/`). Saída da placa por **PWM** (EPWM1A, GPIO0, J4.40), não pelo DAC;
-  y no ADCINA3 (J3.26) via divisor `kSensor`; ADC disparado pelo SOCA do ePWM1 (contador = 0).
-  Dois structs no `main.c`: `ParametrosConversor` (fPWM, Ts, Vin, uMax, kSensor) e
-  `ParametrosDegrau`. `BK01Degrau/`: malha aberta, u = d·Vin; rampa 0→10 V (0,5 s),
-  acomodação (0,5 s), onda quadrada 10↔12 V (Tq = 20 ms), fPWM = 20 kHz, Ts = 50 µs,
-  grava `uV` (tensão comandada) e `yV` (2000 amostras, `ramgs0`/`ramgs1`).
-  `PWM_prbs/` (projeto do aluno, nome interno `Gpio_PWM`, **não renomear arquivos**): registradores
-  bitfield, laço por *polling* do ADCINT1, PRBS de 9 bits [9 5 0] com `PRBS_NB` = 4 (Tb = 200 µs),
-  Ts = 50 µs, `TAM_EXP` = 2044 (um período), `DadosBuck[3][TAM_EXP]` (t, d, y). Arquivos em
-  ISO-8859-1 com CRLF (preservar); caminhos da C2000Ware apontam para `D:\TexasInstruments` (Windows).
-  Nota de identificação do buck (`Buck/Ensaios/IdentificacaoBuckPRBS/`, revealjs **sem Jupyter**: código em MATLAB,
-  `analise/ident_buck.m` gera as figuras em `imgs/`; números dos slides copiados da saída do
-  script): modelo médio G(s) = 1,532e9/(s²+2400s+5,106e7) (entrada d), Ts = 50 µs, PRBS de
-  9 bits com Nb = 4, ARX(2,2,2) (atraso extra do CMPA com sombra), ruído de medida σ = 20 mV,
-  validação em outro trecho da PRBS e na onda quadrada do BK01. Sem slides de roteiro nem
-  divisores de seção. Notação: D = D0 + d, Vo = Vo0 + y (d e y sem til no ARX).
-  `BK02IdentificacaoGaN/` (2026-11-12, compila no cl2000, **não testado na placa**): buck no **braço A do
-  BOOSTXL-3PHGANINV** (base VSI02): EPWM1A chaveia, chave de baixo aberta (GPIO1 como GPIO em 0; `modoChave` 1 =
-  síncrono, EPWM1B com tempo morto), braços B e C desligados (GPIO2–5 em 0). Saída ligada ao borne VB: o sensor de
-  tensão da fase B (ADCINB3, filtro de 1,2 kHz) mede v_o; i_L = INA240 da fase A (sempre a amostra do zero). Projeto
-  L = 2,2 mH, C = 47 µF, R = 15 Ω, 20 V, D0 = 0,5 ± 0,05 (1 mH/100 µF entrava em descontínua na PRBS). Rampa de
-  partida (`tempoRampa`), proteção 1,5 A/15 V, `modo` 0 PRBS (média síncrona) / 1 quadrada / 2 fixa,
-  `DadosBuck[8][2044]` (d iL vo Vdc vA | iL vo crus | iL topo). Apresentação `Buck/Ensaios/BuckBracoInversor`
-  (`analise/simula_buck.py`: planta chaveada exata, ARX; LS viesado com o ruído, **Steiglitz–McBride** acerta;
-  `python3 simula_buck.py dados.csv` analisa o ensaio real). Cabeçalhos de tabela do tema ficam em maiúsculas: unidades/math no cabeçalho vão em
+  `08NovosMetodos/` (2026-11-18, só plano; seção `#novos-metodos` do índice): **âncora central** =
+  `MapaNovosMetodos.qmd` (página HTML, em `project.render`): apresentações, trilhas de estudo T1–T5 com links aos
+  fundamentos (Notas, DeePC) e "a criar" com o local proposto, apostas × trilhas, dados versionados por etapa. Ao criar
+  um fundamento no Notas/DeePC, trocar "a criar" pelo link. Quatro apresentações (a original foi dividida, nada perdido):
+  `PlanoNovosMetodos` (E1–E7, outras direções, ordem em 10 passos, protocolo, organização, referências clássicas),
+  `InfraestruturaLaboratorio` (I: serial SCIA + Python, CPU2/CLA, agente de IA/aeropêndulo), `LiteraturaRecente`
+  (N1–N10 sem MDPI, coluna Situação, lacunas, o que está quente, garantias × bancada, DeePC e a não linearidade,
+  lacunas novas, artigo-âncora) e `ApostasArtigos` (A1 FCS-SPC/DeePC, A2 Koopman chaveado com limite de erro,
+  A3 IV por predição — dados prontos em DadosRLS04, A4 tempo morto como benchmark, A5 identificação em contexto;
+  revistas por aposta; ordem A3 → A4 → A1/A2 → A5). **Fundamentos teóricos vão para o Notas/DeePC**, não aqui. Proposta (a confirmar): cada ensaio vira etapa própria (09, 10, …).
+
+- Cabeçalhos de tabela do tema ficam em maiúsculas: unidades/math no cabeçalho vão em
   `[...]{style="text-transform:none"}`.

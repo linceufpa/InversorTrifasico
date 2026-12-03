@@ -1,7 +1,7 @@
 """Empacota cada projeto do CCS num .zip para download no site.
 
 Roda antes de cada renderização (pre-render no _quarto.yml), localmente e no GitHub.
-Para cada pasta de firmware (Buck/Firmware/<Projeto>/ ou InversorTrifasico/<etapa>/firmware/<Projeto>/) que tem um .project (projeto do CCS), grava
+Para cada pasta de firmware (InversorTrifasico/<etapa>/firmware/<Projeto>/) que tem um .project (projeto do CCS), grava
 downloads/<Projeto>.zip só com os fontes e as configurações do projeto: ficam de fora
 os artefatos de build, a cópia da driverlib e os arquivos do sistema.
 
