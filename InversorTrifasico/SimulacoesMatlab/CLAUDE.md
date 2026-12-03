@@ -4,8 +4,8 @@ Contexto para sessões futuras do Claude Code neste repositório.
 
 ## O que é
 
-Pasta `InversorTrifasico/SimulacoesMatlab/` do `ConversoresPotencia` (ex-repositório `ControleVSI`) reúne as simulações MATLAB/Simulink (R2024a, Specialized Power
-Systems) do VSI trifásico de dois níveis conectado à rede por filtro L. Publicada no site do `ConversoresPotencia`. Tema `TemaRTx.scss`, compartilhado e não versionado; não inventar paleta própria.
+Pasta `InversorTrifasico/SimulacoesMatlab/` do `InversorTrifasico` (ex-`ConversoresPotencia`, ex-repositório `ControleVSI`) reúne as simulações MATLAB/Simulink (R2024a, Specialized Power
+Systems) do VSI trifásico de dois níveis conectado à rede por filtro L. Publicada no site do `InversorTrifasico`. Tema `TemaRTx.scss`, compartilhado e não versionado; não inventar paleta própria.
 
 ## Organização
 

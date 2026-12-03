@@ -1,10 +1,12 @@
 # CLAUDE.md
 
-`ConversoresPotencia` (público, Pages em raphateixeira.github.io/ConversoresPotencia/) junta, desde
+`InversorTrifasico` (público, Pages em raphateixeira.github.io/InversorTrifasico/; até 2026-12-03 chamava-se
+`ConversoresPotencia`) junta, desde
 2026-10-25, `ControleBuck`, `ControleInversor3f`, `ControleVSI`, `MicroGrids` (cada um inteiro numa
 subpasta, com histórico) e a parte Buck/inversor do `ProjetosCCS`. Os repositórios antigos foram
 arquivados com redirecionamento. `ControleCC2CC` ficou de fora (IC com colaborador externo).
 **2026-11-25: `Buck/` saiu, com histórico, para `ConversoresCCCC`** (junto com `ControleCC2CC` e `ControleBuckRST`); não recriar conteúdo de Buck aqui.
+**2026-12-03: `DFIG/` saiu** (virou a ficha DFIG1 no `Artigos2027`, privado); o repositório é só do inversor.
 
 - Um único projeto Quarto na raiz: **não criar `_quarto.yml` em subpastas** (viraria outro projeto).
   Páginas novas entram em `project.render` e no menu do sistema em `website.navbar.right`.

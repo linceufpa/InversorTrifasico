@@ -1,24 +1,23 @@
 ---
-pagetitle: "Conversores de Potência"
+pagetitle: "Inversor Trifásico"
 ---
 
 <!-- Página única do repositório: cada sistema tem uma seção com links diretos para o conteúdo.
      Âncoras fixas (#inversor, #carga-rl, #conectado-rede,
-     #firmware-inversor, #dfig) usadas na navbar do _quarto.yml. -->
+     #firmware-inversor) usadas na navbar do _quarto.yml. -->
 
 ::: {.rtx-hero}
 [Pesquisa · Eletrônica de potência]{.rtx-eyebrow}
 
-# Conversores de Potência {.unnumbered .unlisted}
+# Inversor Trifásico {.unnumbered .unlisted}
 
-Modelagem, identificação e controle de conversores de potência — do inversor
-trifásico conectado à rede ao gerador DFIG —, da simulação ao firmware na plataforma
-LAUNCHXL-F28379D.
+Modelagem, identificação e controle de um inversor trifásico — da carga RL na bancada à
+conexão com a rede —, da simulação ao firmware na plataforma LAUNCHXL-F28379D.
 
 [Prof. Dr. Raphael Teixeira · UFPA, Campus de Tucuruí]{.rtx-meta}
 
 ::: {.rtx-acoes}
-[Inversor trifásico](#inversor){.rtx-btn .rtx-btn-primario} [DFIG](#dfig){.rtx-btn} [GitHub](https://github.com/raphateixeira/ConversoresPotencia){.rtx-btn}
+[Inversor trifásico](#inversor){.rtx-btn .rtx-btn-primario} [GitHub](https://github.com/raphateixeira/InversorTrifasico){.rtx-btn}
 :::
 :::
 
@@ -62,12 +61,12 @@ Projetos do Code Composer Studio em `InversorTrifasico/<etapa>/firmware/` (works
 
 | Projeto | Ensaio | Código |
 |---|---|---|
-| `VSI01MalhaAberta` | malha aberta: modos 0 (50 %), 1 (25/50/75 %), 2 (senoides, amplitude e frequência na Watch) e 3 (manual); PWM de 20 kHz, tempo morto de 100 ns; grava tensões, correntes (zero e topo do contador), razões e barramento; roteiro em `TUTORIAL.md` | [.zip](downloads/VSI01MalhaAberta.zip) · [GitHub](https://github.com/raphateixeira/ConversoresPotencia/tree/main/InversorTrifasico/01MalhaAberta/firmware/VSI01MalhaAberta) |
-| `VSI02IdentificacaoARX` | identificação: PRBS em v~d~ e v~q~, média síncrona de 16 períodos, zero dos sensores medido chaveando; grava a matriz `Dados3F` | [.zip](downloads/VSI02IdentificacaoARX.zip) · [GitHub](https://github.com/raphateixeira/ConversoresPotencia/tree/main/InversorTrifasico/02IdentificacaoARX/firmware/VSI02IdentificacaoARX) |
-| `VSI03ControlePI` | controle de corrente PI em dq (base VSI02): ganhos pelo modelo identificado, desacoplamento ωL, limite de tensão com anti-windup, degraus de referência em d e q; grava referências, correntes e sinais de controle em `Dados3F` | [.zip](downloads/VSI03ControlePI.zip) · [GitHub](https://github.com/raphateixeira/ConversoresPotencia/tree/main/InversorTrifasico/03ControlePI/firmware/VSI03ControlePI) |
-| `VSI04ControleFCS` | controle preditivo FCS-MPC (base VSI03): testa os 8 estados a cada 50 µs, predição em αβ com compensação do atraso, chaveia no topo do contador; mantém o PI (`modo` = 1) para comparar | [.zip](downloads/VSI04ControleFCS.zip) · [GitHub](https://github.com/raphateixeira/ConversoresPotencia/tree/main/InversorTrifasico/04ControleFCS/firmware/VSI04ControleFCS) |
-| `VSI05MPCAdaptativoRLS` | FCS-MPC adaptativo (base VSI04): RLS de 3 parâmetros em αβ a cada amostra, FCS com o modelo estimado, variável instrumental opcional; grava θ e as correntes | [.zip](downloads/VSI05MPCAdaptativoRLS.zip) · [GitHub](https://github.com/raphateixeira/ConversoresPotencia/tree/main/InversorTrifasico/05FCSAdaptativoRLS/firmware/VSI05MPCAdaptativoRLS) |
-| `VSI06ControleKoopman` | FCS-MPC com o modelo aprendido por EDMD na própria placa (identificação em malha aberta com vetores pseudoaleatórios, média de 16, sistema 6 × 6); compara com o modelo físico; ainda não testado | [.zip](downloads/VSI06ControleKoopman.zip) · [GitHub](https://github.com/raphateixeira/ConversoresPotencia/tree/main/InversorTrifasico/06ControleKoopman/firmware/VSI06ControleKoopman) |
+| `VSI01MalhaAberta` | malha aberta: modos 0 (50 %), 1 (25/50/75 %), 2 (senoides, amplitude e frequência na Watch) e 3 (manual); PWM de 20 kHz, tempo morto de 100 ns; grava tensões, correntes (zero e topo do contador), razões e barramento; roteiro em `TUTORIAL.md` | [.zip](downloads/VSI01MalhaAberta.zip) · [GitHub](https://github.com/raphateixeira/InversorTrifasico/tree/main/InversorTrifasico/01MalhaAberta/firmware/VSI01MalhaAberta) |
+| `VSI02IdentificacaoARX` | identificação: PRBS em v~d~ e v~q~, média síncrona de 16 períodos, zero dos sensores medido chaveando; grava a matriz `Dados3F` | [.zip](downloads/VSI02IdentificacaoARX.zip) · [GitHub](https://github.com/raphateixeira/InversorTrifasico/tree/main/InversorTrifasico/02IdentificacaoARX/firmware/VSI02IdentificacaoARX) |
+| `VSI03ControlePI` | controle de corrente PI em dq (base VSI02): ganhos pelo modelo identificado, desacoplamento ωL, limite de tensão com anti-windup, degraus de referência em d e q; grava referências, correntes e sinais de controle em `Dados3F` | [.zip](downloads/VSI03ControlePI.zip) · [GitHub](https://github.com/raphateixeira/InversorTrifasico/tree/main/InversorTrifasico/03ControlePI/firmware/VSI03ControlePI) |
+| `VSI04ControleFCS` | controle preditivo FCS-MPC (base VSI03): testa os 8 estados a cada 50 µs, predição em αβ com compensação do atraso, chaveia no topo do contador; mantém o PI (`modo` = 1) para comparar | [.zip](downloads/VSI04ControleFCS.zip) · [GitHub](https://github.com/raphateixeira/InversorTrifasico/tree/main/InversorTrifasico/04ControleFCS/firmware/VSI04ControleFCS) |
+| `VSI05MPCAdaptativoRLS` | FCS-MPC adaptativo (base VSI04): RLS de 3 parâmetros em αβ a cada amostra, FCS com o modelo estimado, variável instrumental opcional; grava θ e as correntes | [.zip](downloads/VSI05MPCAdaptativoRLS.zip) · [GitHub](https://github.com/raphateixeira/InversorTrifasico/tree/main/InversorTrifasico/05FCSAdaptativoRLS/firmware/VSI05MPCAdaptativoRLS) |
+| `VSI06ControleKoopman` | FCS-MPC com o modelo aprendido por EDMD na própria placa (identificação em malha aberta com vetores pseudoaleatórios, média de 16, sistema 6 × 6); compara com o modelo físico; ainda não testado | [.zip](downloads/VSI06ControleKoopman.zip) · [GitHub](https://github.com/raphateixeira/InversorTrifasico/tree/main/InversorTrifasico/06ControleKoopman/firmware/VSI06ControleKoopman) |
 
 ### Conectado à rede — simulação {#conectado-rede}
 
@@ -107,15 +106,6 @@ open_system('VSI06ControlePotenciaMPC/MPCFSC.slx')
 
 Depois de editar um bloco MATLAB Function, rode `python3 scripts/extrai_blocos.py` para atualizar
 a cópia em texto em `VSINN*/blocos/` (deixa a lei de controle visível no `git diff`).
-
-## Gerador de indução duplamente alimentado (DFIG) {#dfig}
-
-Controle preditivo de conjunto finito (FCS-MPC) dos conversores *back-to-back* de um DFIG, com o
-modelo de predição identificado por ARX e uma estratégia adaptativa por RST.
-
-* [Variáveis trifásicas e referenciais](DFIG/Presents/01VariaveisTrifasicasReferenciais.qmd) — grandezas trifásicas, vetores espaciais e as transformações de Clarke e Park.
-* [Controle MPC-FCS de gerador DFIG](DFIG/Presents/02DFIG.qmd) — estratégia adaptativa de modelo ARX preditivo por RST.
-* [Identificação ARX e FCS-MPC do DFIG](DFIG/Presents/03ControleDFIGpFCS.qmd) — identificação do modelo ARX e controle preditivo de conjunto finito.
 
 ## Referências
 

@@ -10,26 +10,24 @@ project:
     - InversorTrifasico/PlanoIC03/PlanoIC03.qmd
     - InversorTrifasico/SimulacoesMatlab/VSI*/index.qmd
     - InversorTrifasico/0*/apresentacoes/*/index.qmd
-    # DFIG (ex-ControleDFIG)
-    - DFIG/Presents/0*.qmd
 
 execute:
   freeze: auto
 
 website:
-  title: "Conversores de Potência"
-  description: "Modelagem, identificação e controle de conversores de potência — Prof. Dr. Raphael Teixeira (UFPA-CAMTUC-FEE)"
-  site-url: https://raphateixeira.github.io/ConversoresPotencia/
-  repo-url: https://github.com/raphateixeira/ConversoresPotencia
+  title: "Inversor Trifásico"
+  description: "Modelagem, identificação e controle de um inversor trifásico — Prof. Dr. Raphael Teixeira (UFPA-CAMTUC-FEE)"
+  site-url: https://raphateixeira.github.io/InversorTrifasico/
+  repo-url: https://github.com/raphateixeira/InversorTrifasico
   reader-mode: true
   navbar:
     background: "#FFFFFF"   # navbar branca (camada "Site" do TemaRTx.scss)
     foreground: "#0F1B33"
-    title: "Conversores de Potência"
+    title: "Inversor Trifásico"
     left:
       - text: "Início"
         href: https://raphateixeira.github.io/index.html
-      - text: "Conversores de Potência"
+      - text: "Inversor Trifásico"
         href: index.qmd
     right:
       - text: "Inversor Trifásico"
@@ -70,18 +68,8 @@ website:
           - text: "Conectado à rede (simulação)"
           - text: "Etapas VSI01–VSI09"
             href: index.qmd#conectado-rede
-      - text: "DFIG"
-        menu:
-          - text: "Visão geral"
-            href: index.qmd#dfig
-          - text: "Variáveis trifásicas e referenciais"
-            href: DFIG/Presents/01VariaveisTrifasicasReferenciais.qmd
-          - text: "Controle MPC-FCS de gerador DFIG"
-            href: DFIG/Presents/02DFIG.qmd
-          - text: "Identificação ARX e FCS-MPC"
-            href: DFIG/Presents/03ControleDFIGpFCS.qmd
       - icon: github
-        href: https://github.com/raphateixeira/ConversoresPotencia
+        href: https://github.com/raphateixeira/InversorTrifasico
         aria-label: Repositório no GitHub
   page-footer:
     border: false
