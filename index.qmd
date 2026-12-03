@@ -4,7 +4,7 @@ pagetitle: "Conversores de Potência"
 
 <!-- Página única do repositório: cada sistema tem uma seção com links diretos para o conteúdo.
      Âncoras fixas (#inversor, #carga-rl, #conectado-rede,
-     #firmware-inversor, #novos-metodos, #dfig) usadas na navbar do _quarto.yml. -->
+     #firmware-inversor, #dfig) usadas na navbar do _quarto.yml. -->
 
 ::: {.rtx-hero}
 [Pesquisa · Eletrônica de potência]{.rtx-eyebrow}
@@ -56,18 +56,6 @@ Carga RL trifásica em estrela (R = 25 Ω e L = 10 mH por fase), barramento de 2
 * [FCS-MPC adaptativo com RLS](InversorTrifasico/05FCSAdaptativoRLS/apresentacoes/ControleFCSRLS/index.qmd) — o modelo da carga atualizado em tempo real (RLS) e usado pelo FCS: modelo para o RLS com o atraso, simulação e **ensaio** (RLS corrige o modelo errado em ≈ 10 ms; erro em regime de −11 para +6 mA; interrupção de 16 µs de 50 µs); firmware `VSI05MPCAdaptativoRLS`.
 * [Controle baseado em dados: Koopman e EDMD](InversorTrifasico/06ControleKoopman/apresentacoes/ControleKoopman/index.qmd) — o modelo da carga aprendido dos ensaios reais por EDMD (aproximação do operador de Koopman): escolha do dicionário, autovalores, ensaio de identificação em malha aberta, Koopman-FCS simulado e o caso não linear; projeto em MATLAB e firmware `VSI06ControleKoopman`.
 * [Controle preditivo direto dos dados: DeePC e SPC](https://raphateixeira.github.io/DeePC/InversorTrifasico/apresentacao/) — no repositório próprio [DeePC](https://raphateixeira.github.io/DeePC/) desde 2026-11-13: DeePC/SPC com os dados reais da PRBS desta bancada (simulação; firmware e ensaios a fazer).
-### Novos métodos {#novos-metodos}
-
-Próxima sessão de ensaios: métodos de controle e computacionais mais sofisticados, literatura
-recente, garantias, lacunas e apostas para artigo. **Comece pelo
-[mapa e trilha de estudo](InversorTrifasico/08NovosMetodos/MapaNovosMetodos.qmd)**, que liga as
-apresentações, os fundamentos (Notas, DeePC, Bancada) e os dados de cada etapa.
-
-* [Plano de ensaios](InversorTrifasico/08NovosMetodos/apresentacoes/PlanoNovosMetodos/index.qmd) — métodos E1–E7 (MPC sem erro de regime, FCS de horizonte longo, QP embarcado, ILC, SINDy e o tempo morto, rede imitando o MPC, otimização bayesiana), ordem e protocolo de comparação.
-* [Infraestrutura do laboratório](InversorTrifasico/08NovosMetodos/apresentacoes/InfraestruturaLaboratorio/index.qmd) — comunicação serial e ensaios automatizados em Python, dois núcleos e CLA, o laboratório que se conduz sozinho.
-* [Literatura recente, garantias e lacunas](InversorTrifasico/08NovosMetodos/apresentacoes/LiteraturaRecente/index.qmd) — dez estratégias de 2025–2026 (IEEE, Elsevier, Springer) com links, o que está quente, onde as garantias falham e o que ninguém fez.
-* [Apostas para artigo](InversorTrifasico/08NovosMetodos/apresentacoes/ApostasArtigos/index.qmd) — as cinco apostas (A1–A5), revistas e estratégia de publicação.
-
 ### Firmware {#firmware-inversor}
 
 Projetos do Code Composer Studio em `InversorTrifasico/<etapa>/firmware/` (workspace: `InversorTrifasico/`).

@@ -10,7 +10,7 @@ arquivados com redirecionamento. `ControleCC2CC` ficou de fora (IC com colaborad
   Páginas novas entram em `project.render` e no menu do sistema em `website.navbar.right`.
 - **Uma só página índice** (`index.qmd` da raiz), com uma seção por sistema e links diretos para o
   conteúdo; não criar índices por subpasta. Âncoras fixas usadas na navbar: `#buck`, `#firmware-buck`,
-  `#inversor`, `#carga-rl`, `#novos-metodos`, `#firmware-inversor`, `#conectado-rede`.
+  `#inversor`, `#carga-rl`, `#firmware-inversor`, `#conectado-rede`.
 - Caminhos para a raiz: tema `TemaRTx.scss` e `imgs/ufpa-colorido.png` com `../` conforme a profundidade.
 - As notas das SimulacoesMatlab declaram a sua bibliografia.
 - **Microrredes saiu daqui em 2026-11-20**: as notas (ex-MicroGrids) foram, com histórico, para o repositório
@@ -147,16 +147,8 @@ cuidados com `-O2`) estão no CLAUDE.md do `ProjetosCCS`.
   `InversorTrifasico/07ControleDeePC/firmware/VSI07ControleDeePC/` (base VSI03, linha na tabela de firmware do índice);
   dados dos ensaios, análise, resultados e apresentação vão para o repositório `DeePC` (`InversorTrifasico/`).
 
-  `08NovosMetodos/` (2026-11-18, só plano; seção `#novos-metodos` do índice): **âncora central** =
-  `MapaNovosMetodos.qmd` (página HTML, em `project.render`): apresentações, trilhas de estudo T1–T5 com links aos
-  fundamentos (Notas, DeePC) e "a criar" com o local proposto, apostas × trilhas, dados versionados por etapa. Ao criar
-  um fundamento no Notas/DeePC, trocar "a criar" pelo link. Quatro apresentações (a original foi dividida, nada perdido):
-  `PlanoNovosMetodos` (E1–E7, outras direções, ordem em 10 passos, protocolo, organização, referências clássicas),
-  `InfraestruturaLaboratorio` (I: serial SCIA + Python, CPU2/CLA, agente de IA/aeropêndulo), `LiteraturaRecente`
-  (N1–N10 sem MDPI, coluna Situação, lacunas, o que está quente, garantias × bancada, DeePC e a não linearidade,
-  lacunas novas, artigo-âncora) e `ApostasArtigos` (A1 FCS-SPC/DeePC, A2 Koopman chaveado com limite de erro,
-  A3 IV por predição — dados prontos em DadosRLS04, A4 tempo morto como benchmark, A5 identificação em contexto;
-  revistas por aposta; ordem A3 → A4 → A1/A2 → A5). **Fundamentos teóricos vão para o Notas/DeePC**, não aqui. Proposta (a confirmar): cada ensaio vira etapa própria (09, 10, …).
+  `08NovosMetodos/` (plano, literatura e apostas para artigo) saiu em 2026-12-03 para o `Artigos2027` (privado,
+  `_estrategia/InversorNovosMetodos/`): estratégia de publicação não fica em repositório público.
 
 - Cabeçalhos de tabela do tema ficam em maiúsculas: unidades/math no cabeçalho vão em
   `[...]{style="text-transform:none"}`.

@@ -10,7 +10,6 @@ project:
     - InversorTrifasico/PlanoIC03/PlanoIC03.qmd
     - InversorTrifasico/SimulacoesMatlab/VSI*/index.qmd
     - InversorTrifasico/0*/apresentacoes/*/index.qmd
-    - InversorTrifasico/08NovosMetodos/MapaNovosMetodos.qmd
     # DFIG (ex-ControleDFIG)
     - DFIG/Presents/0*.qmd
 
@@ -65,18 +64,6 @@ website:
             href: InversorTrifasico/06ControleKoopman/apresentacoes/ControleKoopman/index.qmd
           - text: "Controle preditivo direto dos dados (DeePC/SPC)"
             href: https://raphateixeira.github.io/DeePC/InversorTrifasico/apresentacao/
-          - text: "---"
-          - text: "Novos métodos"
-          - text: "Mapa e trilha de estudo"
-            href: InversorTrifasico/08NovosMetodos/MapaNovosMetodos.qmd
-          - text: "Plano de ensaios"
-            href: InversorTrifasico/08NovosMetodos/apresentacoes/PlanoNovosMetodos/index.qmd
-          - text: "Infraestrutura do laboratório"
-            href: InversorTrifasico/08NovosMetodos/apresentacoes/InfraestruturaLaboratorio/index.qmd
-          - text: "Literatura recente e lacunas"
-            href: InversorTrifasico/08NovosMetodos/apresentacoes/LiteraturaRecente/index.qmd
-          - text: "Apostas para artigo"
-            href: InversorTrifasico/08NovosMetodos/apresentacoes/ApostasArtigos/index.qmd
           - text: "Firmware"
             href: index.qmd#firmware-inversor
           - text: "---"
