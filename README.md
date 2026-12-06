@@ -6,7 +6,7 @@ Prof. Dr. Raphael Teixeira (UFPA, Campus de Tucuruí). Site: <https://raphateixe
 Até 2026-12-03 chamava-se `ConversoresPotencia`. Reúne, desde 2026-10-25, os antigos repositórios `ControleBuck`, `ControleInversor3f`, `ControleVSI` e
 `MicroGrids` e a parte de conversor Buck e inversor trifásico do `ProjetosCCS`, com o histórico de commits
 de cada um. As notas de microrredes (ex-`MicroGrids`) saíram em 2026-11-20 para o repositório privado
-`Microrrede` (`Fundamentos/`).
+`Microrrede` (`Fundamentos/`), hoje `linceufpa/MicroRede`, do [LINCE](https://linceufpa.github.io/Projetos/).
 `Buck/` saiu em 2026-11-25, com histórico, para o repositório [`ConversoresCCCC`](https://raphateixeira.github.io/ConversoresCCCC/).
 O `DFIG/` saiu em 2026-12-03 (ficou como ideia de artigo, fora daqui).
 

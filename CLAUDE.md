@@ -16,7 +16,7 @@ arquivados com redirecionamento. `ControleCC2CC` ficou de fora (IC com colaborad
 - Caminhos para a raiz: tema `TemaRTx.scss` e `imgs/ufpa-colorido.png` com `../` conforme a profundidade.
 - As notas das SimulacoesMatlab declaram a sua bibliografia.
 - **Microrredes saiu daqui em 2026-11-20**: as notas (ex-MicroGrids) foram, com histórico, para o repositório
-  privado `Microrrede` (`Fundamentos/`). Não recriar conteúdo de microrrede neste repositório.
+  privado `Microrrede` (`Fundamentos/`), hoje `linceufpa/MicroRede` (clone em `~/LINCE/MicroRede`). Não recriar conteúdo de microrrede neste repositório.
 - Inversor (reorganizado em 2026-11-08): `InversorTrifasico/` tem uma pasta por etapa de ensaio,
   `01MalhaAberta/` … `06ControleKoopman/`, cada uma com `firmware/` (projetos do CCS), `dados/` (CSV exportados)
   e `apresentacoes/<Nome>/` (index.qmd, `imgs/`, `analise/`); `00Bancada/` (uma apresentação só, `apresentacoes/BancadaInversor/`, desde 2026-11-10: inversor, braço,
