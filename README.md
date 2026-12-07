@@ -1,13 +1,13 @@
 # InversorTrifasico
 
 Modelagem, identificação e controle de um inversor trifásico na plataforma LAUNCHXL-F28379D —
-Prof. Dr. Raphael Teixeira (UFPA, Campus de Tucuruí). Site: <https://raphateixeira.github.io/InversorTrifasico/>.
+Prof. Dr. Raphael Teixeira (UFPA, Campus de Tucuruí). Site: <https://linceufpa.github.io/InversorTrifasico/>.
 
 Até 2026-12-03 chamava-se `ConversoresPotencia`. Reúne, desde 2026-10-25, os antigos repositórios `ControleBuck`, `ControleInversor3f`, `ControleVSI` e
 `MicroGrids` e a parte de conversor Buck e inversor trifásico do `ProjetosCCS`, com o histórico de commits
 de cada um. As notas de microrredes (ex-`MicroGrids`) saíram em 2026-11-20 para o repositório privado
 `Microrrede` (`Fundamentos/`), hoje `linceufpa/MicroRede`, do [LINCE](https://linceufpa.github.io/Projetos/).
-`Buck/` saiu em 2026-11-25, com histórico, para o repositório [`ConversoresCCCC`](https://raphateixeira.github.io/ConversoresCCCC/).
+`Buck/` saiu em 2026-11-25, com histórico, para o repositório [`ConversoresCCCC`](https://linceufpa.github.io/ConversoresCCCC/).
 O `DFIG/` saiu em 2026-12-03 (ficou como ideia de artigo, fora daqui).
 
 | Pasta | Conteúdo | Origem |
@@ -22,6 +22,6 @@ O `DFIG/` saiu em 2026-12-03 (ficou como ideia de artigo, fora daqui).
 - PDFs de terceiros ficam só na máquina local (gitignorados).
 
 ```bash
-sh ../.github/scripts/atualizar-tema.sh   # baixa o tema
+sh ~/GitRTx/.github/scripts/atualizar-tema.sh   # baixa o tema
 quarto preview
 ```

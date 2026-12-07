@@ -5,7 +5,7 @@ subtitle: "Senoides trifásicas sem realimentação, na bancada LAUNCHXL-F28379D
 
 ::: {.callout-note}
 **Simulação pronta** (2026-10-16). O modelo reproduz o firmware
-[Firmware/VSI01MalhaAberta](https://github.com/raphateixeira/InversorTrifasico/tree/main/InversorTrifasico/01MalhaAberta/firmware/VSI01MalhaAberta)
+[Firmware/VSI01MalhaAberta](https://github.com/linceufpa/InversorTrifasico/tree/main/InversorTrifasico/01MalhaAberta/firmware/VSI01MalhaAberta)
 contagem a contagem do ePWM. **O firmware tem um erro que impede o inversor de chavear**
 (polaridade do enable, ver [Avaliação crítica](#avaliação-crítica)). Os parâmetros de operação
 foram redimensionados para a placa (ver [Dimensionamento](#dimensionamento)): $V_{cc}$ = 40 V,

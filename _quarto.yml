@@ -17,16 +17,16 @@ execute:
 website:
   title: "Inversor Trifásico"
   description: "Modelagem, identificação e controle de um inversor trifásico — Prof. Dr. Raphael Teixeira (UFPA-CAMTUC-FEE)"
-  site-url: https://raphateixeira.github.io/InversorTrifasico/
-  repo-url: https://github.com/raphateixeira/InversorTrifasico
+  site-url: https://linceufpa.github.io/InversorTrifasico/
+  repo-url: https://github.com/linceufpa/InversorTrifasico
   reader-mode: true
   navbar:
     background: "#FFFFFF"   # navbar branca (camada "Site" do TemaRTx.scss)
     foreground: "#0F1B33"
     title: "Inversor Trifásico"
     left:
-      - text: "Início"
-        href: https://raphateixeira.github.io/index.html
+      - text: "LINCE"
+        href: https://linceufpa.github.io/
       - text: "Inversor Trifásico"
         href: index.qmd
     right:
@@ -69,11 +69,11 @@ website:
           - text: "Etapas VSI01–VSI09"
             href: index.qmd#conectado-rede
       - icon: github
-        href: https://github.com/raphateixeira/InversorTrifasico
+        href: https://github.com/linceufpa/InversorTrifasico
         aria-label: Repositório no GitHub
   page-footer:
     border: false
-    center: "©2026 Prof. Dr. Raphael Teixeira — UFPA-CAMTUC-FEE"
+    center: "©2026 [LINCE](https://linceufpa.github.io/) · Prof. Dr. Raphael Teixeira — UFPA-CAMTUC-FEE"
 
 format:
   html:

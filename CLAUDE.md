@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-`InversorTrifasico` (público, Pages em raphateixeira.github.io/InversorTrifasico/; até 2026-12-03 chamava-se
+`InversorTrifasico` (público, Pages em linceufpa.github.io/InversorTrifasico/; até 2026-12-03 chamava-se
 `ConversoresPotencia`) junta, desde
 2026-10-25, `ControleBuck`, `ControleInversor3f`, `ControleVSI`, `MicroGrids` (cada um inteiro numa
 subpasta, com histórico) e a parte Buck/inversor do `ProjetosCCS`. Os repositórios antigos foram

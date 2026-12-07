@@ -17,7 +17,7 @@ conexão com a rede —, da simulação ao firmware na plataforma LAUNCHXL-F2837
 [Prof. Dr. Raphael Teixeira · UFPA, Campus de Tucuruí]{.rtx-meta}
 
 ::: {.rtx-acoes}
-[Inversor trifásico](#inversor){.rtx-btn .rtx-btn-primario} [GitHub](https://github.com/raphateixeira/InversorTrifasico){.rtx-btn}
+[Inversor trifásico](#inversor){.rtx-btn .rtx-btn-primario} [GitHub](https://github.com/linceufpa/InversorTrifasico){.rtx-btn}
 :::
 :::
 
@@ -61,12 +61,12 @@ Projetos do Code Composer Studio em `InversorTrifasico/<etapa>/firmware/` (works
 
 | Projeto | Ensaio | Código |
 |---|---|---|
-| `VSI01MalhaAberta` | malha aberta: modos 0 (50 %), 1 (25/50/75 %), 2 (senoides, amplitude e frequência na Watch) e 3 (manual); PWM de 20 kHz, tempo morto de 100 ns; grava tensões, correntes (zero e topo do contador), razões e barramento; roteiro em `TUTORIAL.md` | [.zip](downloads/VSI01MalhaAberta.zip) · [GitHub](https://github.com/raphateixeira/InversorTrifasico/tree/main/InversorTrifasico/01MalhaAberta/firmware/VSI01MalhaAberta) |
-| `VSI02IdentificacaoARX` | identificação: PRBS em v~d~ e v~q~, média síncrona de 16 períodos, zero dos sensores medido chaveando; grava a matriz `Dados3F` | [.zip](downloads/VSI02IdentificacaoARX.zip) · [GitHub](https://github.com/raphateixeira/InversorTrifasico/tree/main/InversorTrifasico/02IdentificacaoARX/firmware/VSI02IdentificacaoARX) |
-| `VSI03ControlePI` | controle de corrente PI em dq (base VSI02): ganhos pelo modelo identificado, desacoplamento ωL, limite de tensão com anti-windup, degraus de referência em d e q; grava referências, correntes e sinais de controle em `Dados3F` | [.zip](downloads/VSI03ControlePI.zip) · [GitHub](https://github.com/raphateixeira/InversorTrifasico/tree/main/InversorTrifasico/03ControlePI/firmware/VSI03ControlePI) |
-| `VSI04ControleFCS` | controle preditivo FCS-MPC (base VSI03): testa os 8 estados a cada 50 µs, predição em αβ com compensação do atraso, chaveia no topo do contador; mantém o PI (`modo` = 1) para comparar | [.zip](downloads/VSI04ControleFCS.zip) · [GitHub](https://github.com/raphateixeira/InversorTrifasico/tree/main/InversorTrifasico/04ControleFCS/firmware/VSI04ControleFCS) |
-| `VSI05MPCAdaptativoRLS` | FCS-MPC adaptativo (base VSI04): RLS de 3 parâmetros em αβ a cada amostra, FCS com o modelo estimado, variável instrumental opcional; grava θ e as correntes | [.zip](downloads/VSI05MPCAdaptativoRLS.zip) · [GitHub](https://github.com/raphateixeira/InversorTrifasico/tree/main/InversorTrifasico/05FCSAdaptativoRLS/firmware/VSI05MPCAdaptativoRLS) |
-| `VSI06ControleKoopman` | FCS-MPC com o modelo aprendido por EDMD na própria placa (identificação em malha aberta com vetores pseudoaleatórios, média de 16, sistema 6 × 6); compara com o modelo físico; ainda não testado | [.zip](downloads/VSI06ControleKoopman.zip) · [GitHub](https://github.com/raphateixeira/InversorTrifasico/tree/main/InversorTrifasico/06ControleKoopman/firmware/VSI06ControleKoopman) |
+| `VSI01MalhaAberta` | malha aberta: modos 0 (50 %), 1 (25/50/75 %), 2 (senoides, amplitude e frequência na Watch) e 3 (manual); PWM de 20 kHz, tempo morto de 100 ns; grava tensões, correntes (zero e topo do contador), razões e barramento; roteiro em `TUTORIAL.md` | [.zip](downloads/VSI01MalhaAberta.zip) · [GitHub](https://github.com/linceufpa/InversorTrifasico/tree/main/InversorTrifasico/01MalhaAberta/firmware/VSI01MalhaAberta) |
+| `VSI02IdentificacaoARX` | identificação: PRBS em v~d~ e v~q~, média síncrona de 16 períodos, zero dos sensores medido chaveando; grava a matriz `Dados3F` | [.zip](downloads/VSI02IdentificacaoARX.zip) · [GitHub](https://github.com/linceufpa/InversorTrifasico/tree/main/InversorTrifasico/02IdentificacaoARX/firmware/VSI02IdentificacaoARX) |
+| `VSI03ControlePI` | controle de corrente PI em dq (base VSI02): ganhos pelo modelo identificado, desacoplamento ωL, limite de tensão com anti-windup, degraus de referência em d e q; grava referências, correntes e sinais de controle em `Dados3F` | [.zip](downloads/VSI03ControlePI.zip) · [GitHub](https://github.com/linceufpa/InversorTrifasico/tree/main/InversorTrifasico/03ControlePI/firmware/VSI03ControlePI) |
+| `VSI04ControleFCS` | controle preditivo FCS-MPC (base VSI03): testa os 8 estados a cada 50 µs, predição em αβ com compensação do atraso, chaveia no topo do contador; mantém o PI (`modo` = 1) para comparar | [.zip](downloads/VSI04ControleFCS.zip) · [GitHub](https://github.com/linceufpa/InversorTrifasico/tree/main/InversorTrifasico/04ControleFCS/firmware/VSI04ControleFCS) |
+| `VSI05MPCAdaptativoRLS` | FCS-MPC adaptativo (base VSI04): RLS de 3 parâmetros em αβ a cada amostra, FCS com o modelo estimado, variável instrumental opcional; grava θ e as correntes | [.zip](downloads/VSI05MPCAdaptativoRLS.zip) · [GitHub](https://github.com/linceufpa/InversorTrifasico/tree/main/InversorTrifasico/05FCSAdaptativoRLS/firmware/VSI05MPCAdaptativoRLS) |
+| `VSI06ControleKoopman` | FCS-MPC com o modelo aprendido por EDMD na própria placa (identificação em malha aberta com vetores pseudoaleatórios, média de 16, sistema 6 × 6); compara com o modelo físico; ainda não testado | [.zip](downloads/VSI06ControleKoopman.zip) · [GitHub](https://github.com/linceufpa/InversorTrifasico/tree/main/InversorTrifasico/06ControleKoopman/firmware/VSI06ControleKoopman) |
 
 ### Conectado à rede — simulação {#conectado-rede}
 
@@ -124,7 +124,7 @@ a cópia em texto em `VSINN*/blocos/` (deixa a lei de controle visível no `git 
 
 ## Relacionados
 
-* [ProjetosCCS](https://raphateixeira.github.io/ProjetosCCS/) — a placa LAUNCHXL-F28379D (primeiro projeto no CCS, ADC/DAC) e os ensaios com o filtro Sallen-Key.
-* [ConversoresCCCC](https://raphateixeira.github.io/ConversoresCCCC/) — conversores CC-CC: Buck (saiu daqui em 2026-11-25), controle RST do Buck e a IC de Buck, Boost e Buck-Boost.
+* [ProjetosCCS](https://linceufpa.github.io/ProjetosCCS/) — a placa LAUNCHXL-F28379D (primeiro projeto no CCS, ADC/DAC) e os ensaios com o filtro Sallen-Key.
+* [ConversoresCCCC](https://linceufpa.github.io/ConversoresCCCC/) — conversores CC-CC: Buck (saiu daqui em 2026-11-25), controle RST do Buck e a IC de Buck, Boost e Buck-Boost.
 * [DataDrivenControl](https://raphateixeira.github.io/Notas/#controle-dados) — DeePC, Koopman, SINDy e aprendizagem por reforço.
 * [Conversores de Energia](https://raphateixeira.github.io/Notas/fundamentos/conversores-energia/) — fundamentos (Notas).
