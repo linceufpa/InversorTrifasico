@@ -127,4 +127,4 @@ a cópia em texto em `VSINN*/blocos/` (deixa a lei de controle visível no `git 
 * [ProjetosCCS](https://linceufpa.github.io/ProjetosCCS/) — a placa LAUNCHXL-F28379D (primeiro projeto no CCS, ADC/DAC) e os ensaios com o filtro Sallen-Key.
 * [ConversoresCCCC](https://linceufpa.github.io/ConversoresCCCC/) — conversores CC-CC: Buck (saiu daqui em 2026-11-25), controle RST do Buck e a IC de Buck, Boost e Buck-Boost.
 * [DataDrivenControl](https://raphateixeira.github.io/Notas/#controle-dados) — DeePC, Koopman, SINDy e aprendizagem por reforço.
-* [Conversores de Energia](https://raphateixeira.github.io/Notas/fundamentos/conversores-energia/) — fundamentos (Notas).
+* [Conversores de Energia](https://raphateixeira.github.io/ConversoresEnergia/) — fundamentos (repositório ConversoresEnergia).
